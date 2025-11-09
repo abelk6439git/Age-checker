@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>age checker</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Checker</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* ----- same pretty CSS you already have ----- */
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{
+            font-family:'Inter',sans-serif;
+            background:linear-gradient(135deg,#f5f7fa,#c3cfe2);
+            min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem 1rem;color:#333;
+        }
+        .container{
+            background:#fff;max-width:420px;width:100%;padding:2.5rem 2rem;
+            border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.1);text-align:center;
+        }
+        h1{font-size:1.75rem;margin-bottom:1.5rem;color:#2c3e50;}
+        form{display:flex;flex-direction:column;gap:1.2rem;}
+        label{display:flex;flex-direction:column;text-align:left;font-weight:600;color:#555;}
+        input[type=text],input[type=number]{
+            margin-top:.4rem;padding:.75rem 1rem;font-size:1rem;
+            border:2px solid #ddd;border-radius:8px;transition:.2s;
+        }
+        input:focus{outline:none;border-color:#3498db;box-shadow:0 0 0 3px rgba(52,152,219,.2);}
+        button{
+            margin-top:1rem;padding:.9rem;font-size:1.1rem;font-weight:600;
+            color:#fff;background:#3498db;border:none;border-radius:8px;
+            cursor:pointer;transition:.3s,.1s;
+        }
+        button:hover{background:#2980b9;}
+        button:active{transform:translateY(1px);}
+        .msg{
+            margin-top:1.5rem;padding:1rem;font-size:1.1rem;font-weight:600;
+            border-radius:8px;animation:fadeIn .4s ease-out;
+        }
+        .msg.adult{background:#d5f4e6;color:#27ae60;border:1px solid #a3e6c8;}
+        .msg.underage{background:#fadbd8;color:#c0392b;border:1px solid #f5b7b1;}
+        .msg.error{background:#fdf2f2;color:#c0392b;border:1px solid #f5b7b1;}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+        @media(max-width:480px){.container{padding:2rem 1.5rem;}h1{font-size:1.5rem;}}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Enter your name and age</h1>
+
+    <form method="POST" id="ageForm">
+        <label>
+            Name
+            <input type="text" name="name" required placeholder="John Doe"
+                   value="{{ name }}" autocomplete="off">
+        </label>
+
+        <label>
+            Age
+            <input type="number" name="age" required min="1" placeholder="18"
+                   value="{{ age }}" autocomplete="off">
+        </label>
+
+        <button type="submit">Check Age</button>
+    </form>
+
+    <!-- RESULT MESSAGE -->
+    {% if message %}
+        {% if 'adult' in message %}
+            <p class="msg adult" id="result">{{ message }}</p>
+        {% elif 'underage' in message %}
+            <p class="msg underage" id="result">{{ message }}</p>
+        {% else %}
+            <p class="msg error" id="result">{{ message }}</p>
+        {% endif %}
+    {% endif %}
+</div>
+
+<script>
+    // 1. Remove the message as soon as the user starts typing again
+    const inputs = document.querySelectorAll('input[name]');
+    const result = document.getElementById('result');
+
+    inputs.forEach(inp => {
+        inp.addEventListener('input', () => {
+            if (result) result.remove();   // delete the <p> element
+        });
+    });
+
+    // 2. (Optional) Auto-focus the first empty field on load
+    window.addEventListener('load', () => {
+        const firstEmpty = [...inputs].find(i => !i.value.trim());
+        if (firstEmpty) firstEmpty.focus();
+    });
+</script>
+</body>
+</html>
